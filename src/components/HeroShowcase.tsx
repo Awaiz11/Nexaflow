@@ -6,11 +6,12 @@ import { useEffect, useRef, useState } from "react";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
-// The front frame rotates through a few live client sites.
+// The front frame rotates through our newest concept sites.
 const featured = [
-  { name: "Bloom & Bark", blurb: "a florist in Maplewood", host: "bloom-bark.vercel.app", url: "https://bloom-bark.vercel.app", image: "/bloom-bark.png.jpg" },
-  { name: "Luxe Haven", blurb: "a salon & spa in Beverly Hills", host: "salon-code-xg6g.vercel.app", url: "https://salon-code-xg6g.vercel.app/", image: "/luxe-haven-shot.jpg" },
-  { name: "Chicago’s Pizza Factory", blurb: "a pizzeria with online ordering", host: "chicago-s.vercel.app", url: "https://chicago-s.vercel.app/", image: "/chicago-shot.jpg" },
+  { name: "Għajn", blurb: "a boat trip concept for Malta", host: "ghajn-boat-days.vercel.app", url: "https://ghajn-boat-days.vercel.app/", image: "/ghajn-shot.jpg" },
+  { name: "Iruvai", blurb: "an island resort concept for the Maldives", host: "iruvai-island.vercel.app", url: "https://iruvai-island.vercel.app/", image: "/iruvai-shot.jpg" },
+  { name: "Qatra", blurb: "a perfume shop concept for Qatar", host: "qatra-perfume-vert.vercel.app", url: "https://qatra-perfume-vert.vercel.app/", image: "/qatra-shot.jpg" },
+  { name: "Petroua", blurb: "a mosaic studio concept for Cyprus", host: "petroua-mosaics.vercel.app", url: "https://petroua-mosaics.vercel.app/", image: "/petroua-shot.jpg" },
 ];
 
 const back = { host: "le-rocher.vercel.app", image: "/le-rocher.png.jpg", name: "Le Rocher" };

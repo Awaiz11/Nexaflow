@@ -11,6 +11,7 @@ import { Reveal } from "@/components/Reveal";
 type Category =
   | "All"
   | "Hospitality & Dining"
+  | "Travel & Stays"
   | "Salons & Services"
   | "Wellness & Clinics"
   | "Retail & Local"
@@ -35,6 +36,7 @@ type Demo = {
 const categories: Category[] = [
   "All",
   "Hospitality & Dining",
+  "Travel & Stays",
   "Salons & Services",
   "Wellness & Clinics",
   "Retail & Local",
@@ -42,6 +44,66 @@ const categories: Category[] = [
 ];
 
 const demos: Demo[] = [
+  {
+    name: "Għajn",
+    title: "Għajn",
+    descriptor: "Boat trips in Malta, concept",
+    description: "Boat trips in Malta, concept",
+    category: "Travel & Stays",
+    url: "https://ghajn-boat-days.vercel.app/",
+    liveLink: "https://ghajn-boat-days.vercel.app/",
+    tags: ["3D boat tour", "Paint your boat", "Booking form"],
+    features: ["3D boat tour", "Paint your boat", "Booking form"],
+    key: "ghajn",
+    theme: "Boat trips",
+    image: "/ghajn-shot.jpg",
+    src: "/ghajn-shot.jpg",
+  },
+  {
+    name: "Iruvai",
+    title: "Iruvai",
+    descriptor: "Private island in the Maldives, concept",
+    description: "Private island in the Maldives, concept",
+    category: "Travel & Stays",
+    url: "https://iruvai-island.vercel.app/",
+    liveLink: "https://iruvai-island.vercel.app/",
+    tags: ["3D island dive", "Villa plans", "Booking form"],
+    features: ["3D island dive", "Villa plans", "Booking form"],
+    key: "iruvai",
+    theme: "Resort",
+    image: "/iruvai-shot.jpg",
+    src: "/iruvai-shot.jpg",
+  },
+  {
+    name: "Qatra",
+    title: "Qatra",
+    descriptor: "Perfume house in Qatar, concept",
+    description: "Perfume house in Qatar, concept",
+    category: "Retail & Local",
+    url: "https://qatra-perfume-vert.vercel.app/",
+    liveLink: "https://qatra-perfume-vert.vercel.app/",
+    tags: ["3D bottle builder", "Arabic names", "Shopping bag"],
+    features: ["3D bottle builder", "Arabic names", "Shopping bag"],
+    key: "qatra",
+    theme: "Perfume shop",
+    image: "/qatra-shot.jpg",
+    src: "/qatra-shot.jpg",
+  },
+  {
+    name: "Petroua",
+    title: "Petroua",
+    descriptor: "Mosaic studio in Cyprus, concept",
+    description: "Mosaic studio in Cyprus, concept",
+    category: "Creative & Agency",
+    url: "https://petroua-mosaics.vercel.app/",
+    liveLink: "https://petroua-mosaics.vercel.app/",
+    tags: ["3D mosaics", "Floor designer", "Class booking"],
+    features: ["3D mosaics", "Floor designer", "Class booking"],
+    key: "petroua",
+    theme: "Studio",
+    image: "/petroua-shot.jpg",
+    src: "/petroua-shot.jpg",
+  },
   {
     name: "Singhaar",
     title: "Singhaar",

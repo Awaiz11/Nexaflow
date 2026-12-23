@@ -10,6 +10,33 @@ import { getWhatsAppUrl, DEFAULT_PREVIEW_MESSAGE } from "@/lib/constants";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
+const newestWork = [
+  {
+    name: "Għajn",
+    kind: "Boat trips in Malta, concept",
+    url: "https://ghajn-boat-days.vercel.app/",
+    image: "/ghajn-shot.jpg",
+  },
+  {
+    name: "Iruvai",
+    kind: "Private island in the Maldives, concept",
+    url: "https://iruvai-island.vercel.app/",
+    image: "/iruvai-shot.jpg",
+  },
+  {
+    name: "Qatra",
+    kind: "Perfume house in Qatar, concept",
+    url: "https://qatra-perfume-vert.vercel.app/",
+    image: "/qatra-shot.jpg",
+  },
+  {
+    name: "Petroua",
+    kind: "Mosaic studio in Cyprus, concept",
+    url: "https://petroua-mosaics.vercel.app/",
+    image: "/petroua-shot.jpg",
+  },
+];
+
 const recentWork = [
   {
     name: "Angeethi",
@@ -30,6 +57,48 @@ const recentWork = [
     image: "/hajjam-shot.jpg",
   },
 ];
+
+type Site = { name: string; kind: string; url: string; image: string };
+
+function WorkCard({ site, index, sizes }: { site: Site; index: number; sizes: string }) {
+  return (
+    <motion.a
+      href={site.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group block"
+      initial="hidden"
+      whileInView="shown"
+      viewport={{ once: true, amount: 0.2 }}
+      variants={{ hidden: { opacity: 0, y: 48 }, shown: { opacity: 1, y: 0, transition: { duration: 0.9, delay: index * 0.1, ease } } }}
+    >
+      <motion.div
+        className="relative aspect-[16/10] overflow-hidden rounded-lg border border-line bg-paper-deep"
+        variants={{
+          hidden: { clipPath: "inset(0% 0% 100% 0%)" },
+          shown: { clipPath: "inset(0% 0% 0% 0%)", transition: { duration: 1.1, delay: 0.1 + index * 0.12, ease } },
+        }}
+      >
+        <motion.div
+          className="absolute inset-0"
+          variants={{
+            hidden: { scale: 1.25 },
+            shown: { scale: 1, transition: { duration: 1.4, delay: 0.1 + index * 0.12, ease } },
+          }}
+        >
+          <Image src={site.image} alt={`${site.name} website`} fill sizes={sizes} className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.05]" />
+        </motion.div>
+      </motion.div>
+      <div className="mt-4 flex items-start justify-between gap-4">
+        <div>
+          <h3 className="text-lg font-semibold text-ink">{site.name}</h3>
+          <p className="mt-1 text-sm text-muted">{site.kind}</p>
+        </div>
+        <ArrowUpRight size={18} className="mt-1 shrink-0 text-muted transition-[color,transform] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand" aria-label="Opens live site" />
+      </div>
+    </motion.a>
+  );
+}
 
 const benefits = [
   {
@@ -146,44 +215,14 @@ export default function HomePage() {
             Browse all sites
           </Link>
         </div>
-        <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-3">
+        <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2">
+          {newestWork.map((site, index) => (
+            <WorkCard key={site.name} site={site} index={index % 2} sizes="(max-width: 768px) 90vw, 600px" />
+          ))}
+        </div>
+        <div className="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-3">
           {recentWork.map((site, index) => (
-            <motion.a
-              key={site.name}
-              href={site.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group block"
-              initial="hidden"
-              whileInView="shown"
-              viewport={{ once: true, amount: 0.2 }}
-              variants={{ hidden: { opacity: 0, y: 48 }, shown: { opacity: 1, y: 0, transition: { duration: 0.9, delay: index * 0.1, ease } } }}
-            >
-              <motion.div
-                className="relative aspect-[16/10] overflow-hidden rounded-lg border border-line bg-paper-deep"
-                variants={{
-                  hidden: { clipPath: "inset(0% 0% 100% 0%)" },
-                  shown: { clipPath: "inset(0% 0% 0% 0%)", transition: { duration: 1.1, delay: 0.1 + index * 0.12, ease } },
-                }}
-              >
-                <motion.div
-                  className="absolute inset-0"
-                  variants={{
-                    hidden: { scale: 1.25 },
-                    shown: { scale: 1, transition: { duration: 1.4, delay: 0.1 + index * 0.12, ease } },
-                  }}
-                >
-                  <Image src={site.image} alt={`${site.name} website`} fill sizes="(max-width: 768px) 90vw, 400px" className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.05]" />
-                </motion.div>
-              </motion.div>
-              <div className="mt-4 flex items-start justify-between gap-4">
-                <div>
-                  <h3 className="text-lg font-semibold text-ink">{site.name}</h3>
-                  <p className="mt-1 text-sm text-muted">{site.kind}</p>
-                </div>
-                <ArrowUpRight size={18} className="mt-1 shrink-0 text-muted transition-[color,transform] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand" aria-label="Opens live site" />
-              </div>
-            </motion.a>
+            <WorkCard key={site.name} site={site} index={index} sizes="(max-width: 768px) 90vw, 400px" />
           ))}
         </div>
       </section>
