@@ -45,6 +45,21 @@ const categories: Category[] = [
 
 const demos: Demo[] = [
   {
+    name: "Shahrah N35",
+    title: "Shahrah N35",
+    descriptor: "Supercar maker in Lahore, concept",
+    description: "Supercar maker in Lahore, concept",
+    category: "Retail & Local",
+    url: "https://shahrah-n35.vercel.app/",
+    liveLink: "https://shahrah-n35.vercel.app/",
+    tags: ["3D test drive", "Engine sound", "Build your own"],
+    features: ["3D test drive", "Engine sound", "Build your own"],
+    key: "shahrah",
+    theme: "Car maker",
+    image: "/shahrah-shot.jpg",
+    src: "/shahrah-shot.jpg",
+  },
+  {
     name: "Għajn",
     title: "Għajn",
     descriptor: "Boat trips in Malta, concept",
