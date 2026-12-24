@@ -10,7 +10,13 @@ import { getWhatsAppUrl, DEFAULT_PREVIEW_MESSAGE } from "@/lib/constants";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
-const newestWork = [
+const newestWork: Site[] = [
+  {
+    name: "Shahrah N35",
+    kind: "Supercar maker in Lahore, concept",
+    url: "https://shahrah-n35.vercel.app/",
+    image: "/shahrah-wide.jpg",
+  },
   {
     name: "Għajn",
     kind: "Boat trips in Malta, concept",
@@ -60,20 +66,20 @@ const recentWork = [
 
 type Site = { name: string; kind: string; url: string; image: string };
 
-function WorkCard({ site, index, sizes }: { site: Site; index: number; sizes: string }) {
+function WorkCard({ site, index, sizes, wide = false }: { site: Site; index: number; sizes: string; wide?: boolean }) {
   return (
     <motion.a
       href={site.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group block"
+      className={wide ? "group block md:col-span-2" : "group block"}
       initial="hidden"
       whileInView="shown"
       viewport={{ once: true, amount: 0.2 }}
       variants={{ hidden: { opacity: 0, y: 48 }, shown: { opacity: 1, y: 0, transition: { duration: 0.9, delay: index * 0.1, ease } } }}
     >
       <motion.div
-        className="relative aspect-[16/10] overflow-hidden rounded-lg border border-line bg-paper-deep"
+        className={`relative aspect-[16/10] overflow-hidden rounded-lg border border-line bg-paper-deep ${wide ? "md:aspect-[2/1]" : ""}`}
         variants={{
           hidden: { clipPath: "inset(0% 0% 100% 0%)" },
           shown: { clipPath: "inset(0% 0% 0% 0%)", transition: { duration: 1.1, delay: 0.1 + index * 0.12, ease } },
@@ -217,7 +223,7 @@ export default function HomePage() {
         </div>
         <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2">
           {newestWork.map((site, index) => (
-            <WorkCard key={site.name} site={site} index={index % 2} sizes="(max-width: 768px) 90vw, 600px" />
+            <WorkCard key={site.name} site={site} index={index === 0 ? 0 : (index - 1) % 2} wide={index === 0} sizes={index === 0 ? "(max-width: 768px) 160vw, 1216px" : "(max-width: 768px) 90vw, 600px"} />
           ))}
         </div>
         <div className="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-3">
