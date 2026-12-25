@@ -18,6 +18,12 @@ const newestWork: Site[] = [
     image: "/shahrah-wide.jpg",
   },
   {
+    name: "Hotel Grigal",
+    kind: "Front desk dashboard for a hotel in Malta, concept",
+    url: "https://hotel-grigal-front-desk.vercel.app/",
+    image: "/grigal-wide.jpg",
+  },
+  {
     name: "Sular",
     kind: "Townhouse hotel in Malta, concept",
     url: "https://sular-valletta.vercel.app/",
@@ -229,7 +235,7 @@ export default function HomePage() {
         </div>
         <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2">
           {newestWork.map((site, index) => (
-            <WorkCard key={site.name} site={site} index={index < 2 ? 0 : index % 2} wide={index < 2} sizes={index < 2 ? "(max-width: 768px) 160vw, 1216px" : "(max-width: 768px) 90vw, 600px"} />
+            <WorkCard key={site.name} site={site} index={index < 3 ? 0 : (index + 1) % 2} wide={index < 3} sizes={index < 3 ? "(max-width: 768px) 160vw, 1216px" : "(max-width: 768px) 90vw, 600px"} />
           ))}
         </div>
         <div className="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-3">

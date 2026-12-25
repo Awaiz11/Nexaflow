@@ -9,6 +9,7 @@ const ease = [0.16, 1, 0.3, 1] as const;
 // The front frame rotates through our newest concept sites.
 const featured = [
   { name: "Shahrah N35", blurb: "a supercar concept", host: "shahrah-n35.vercel.app", url: "https://shahrah-n35.vercel.app/", image: "/shahrah-shot.jpg" },
+  { name: "Hotel Grigal", blurb: "a front desk dashboard concept for a hotel", host: "hotel-grigal-front-desk.vercel.app", url: "https://hotel-grigal-front-desk.vercel.app/", image: "/grigal-shot.jpg" },
   { name: "Sular", blurb: "a townhouse hotel concept for Malta", host: "sular-valletta.vercel.app", url: "https://sular-valletta.vercel.app/", image: "/sular-shot.jpg" },
   { name: "Għajn", blurb: "a boat trip concept for Malta", host: "ghajn-boat-days.vercel.app", url: "https://ghajn-boat-days.vercel.app/", image: "/ghajn-shot.jpg" },
   { name: "Iruvai", blurb: "an island resort concept for the Maldives", host: "iruvai-island.vercel.app", url: "https://iruvai-island.vercel.app/", image: "/iruvai-shot.jpg" },
